@@ -696,7 +696,10 @@ class ReportController extends Controller
             }]);
 
         if ($startDate && $endDate) {
-            $notesQuery->whereBetween('delivery_date', [$startDate, $endDate]);
+            $notesQuery->where(function ($q) use ($startDate, $endDate) {
+                $q->where('observation', 'Saldo trasladado')
+                    ->orWhereBetween('delivery_date', [$startDate, $endDate]);
+            });
         }
 
         $notesData = [];
@@ -951,7 +954,10 @@ class ReportController extends Controller
             }]);
 
         if ($startDate && $endDate) {
-            $notesQuery->whereBetween('delivery_date', [$startDate, $endDate]);
+                $notesQuery->where(function ($q) use ($startDate, $endDate) {
+                    $q->where('observation', 'Saldo trasladado')
+                        ->orWhereBetween('delivery_date', [$startDate, $endDate]);
+            });
         }
 
         $notesData = [];
@@ -1207,7 +1213,10 @@ class ReportController extends Controller
             }]);
 
         if ($startDate && $endDate) {
-            $notesQuery->whereBetween('delivery_date', [$startDate, $endDate]);
+                $notesQuery->where(function ($q) use ($startDate, $endDate) {
+                    $q->where('observation', 'Saldo trasladado')
+                        ->orWhereBetween('delivery_date', [$startDate, $endDate]);
+            });
         }
 
         $notesData = [];
@@ -1612,7 +1621,10 @@ class ReportController extends Controller
             }]);
 
         if ($startDate && $endDate) {
-            $notesQuery->whereBetween('delivery_date', [$startDate, $endDate]);
+                $notesQuery->where(function ($q) use ($startDate, $endDate) {
+                    $q->where('observation', 'Saldo trasladado')
+                        ->orWhereBetween('delivery_date', [$startDate, $endDate]);
+            });
         }
 
         $notesData = [];
