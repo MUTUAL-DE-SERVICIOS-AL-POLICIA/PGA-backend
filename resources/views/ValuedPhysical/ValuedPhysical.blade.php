@@ -303,7 +303,7 @@ $dns = new DNS2D();
                             <td class="text-right">{{ isset($result['resumen']['saldo_anterior_total']) ? number_format($result['resumen']['saldo_anterior_total'], 2) : '' }}</td>
 
                             {{-- Entradas --}}
-                            <td class="text-center">{{ $result['resumen']['entradas_cantidad'] ?? '' }}</td>
+                            <td class="text-center">{{ isset($result['resumen']['entradas_cantidad']) ? ($result['resumen']['entradas_cantidad'] - ($result['resumen']['saldo_anterior_cantidad'] ?? 0)) : '' }}</td>
                             <td class="text-right"></td>
                             <td class="text-right">{{ isset($result['resumen']['entradas_total']) ? number_format($result['resumen']['entradas_total'] - $result['resumen']['saldo_anterior_total'], 2) : '' }}</td>
 
